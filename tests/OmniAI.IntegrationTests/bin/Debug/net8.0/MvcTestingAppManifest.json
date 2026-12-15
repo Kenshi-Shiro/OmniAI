@@ -1,0 +1,8 @@
+{
+  "OmniAI.Application, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null": "C:\\Users\\User\\Documents\\OmniAi\\src\\OmniAI.Application",
+  "OmniAI.Core, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null": "C:\\Users\\User\\Documents\\OmniAi\\src\\OmniAI.Core",
+  "OmniAI.Desktop, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null": "C:\\Users\\User\\Documents\\OmniAi\\src\\OmniAI.Desktop",
+  "OmniAI.Gateway, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null": "C:\\Users\\User\\Documents\\OmniAi\\src\\OmniAI.Gateway",
+  "OmniAI.Infrastructure, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null": "C:\\Users\\User\\Documents\\OmniAi\\src\\OmniAI.Infrastructure",
+  "OmniAI.Providers, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null": "C:\\Users\\User\\Documents\\OmniAi\\src\\OmniAI.Providers"
+}

@@ -1,0 +1,12 @@
+C:\Users\User\Documents\OmniAi\src\OmniAI.Core\bin\Debug\net8.0\OmniAI.Core.deps.json
+C:\Users\User\Documents\OmniAi\src\OmniAI.Core\bin\Debug\net8.0\OmniAI.Core.dll
+C:\Users\User\Documents\OmniAi\src\OmniAI.Core\bin\Debug\net8.0\OmniAI.Core.pdb
+C:\Users\User\Documents\OmniAi\src\OmniAI.Core\obj\Debug\net8.0\OmniAI.Core.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\User\Documents\OmniAi\src\OmniAI.Core\obj\Debug\net8.0\OmniAI.Core.AssemblyInfoInputs.cache
+C:\Users\User\Documents\OmniAi\src\OmniAI.Core\obj\Debug\net8.0\OmniAI.Core.AssemblyInfo.cs
+C:\Users\User\Documents\OmniAi\src\OmniAI.Core\obj\Debug\net8.0\OmniAI.Core.csproj.CoreCompileInputs.cache
+C:\Users\User\Documents\OmniAi\src\OmniAI.Core\obj\Debug\net8.0\OmniAI.Core.dll
+C:\Users\User\Documents\OmniAi\src\OmniAI.Core\obj\Debug\net8.0\refint\OmniAI.Core.dll
+C:\Users\User\Documents\OmniAi\src\OmniAI.Core\obj\Debug\net8.0\OmniAI.Core.pdb
+C:\Users\User\Documents\OmniAi\src\OmniAI.Core\obj\Debug\net8.0\ref\OmniAI.Core.dll
+C:\Users\User\Documents\OmniAi\src\OmniAI.Core\obj\Debug\net8.0\OmniAI.C.9FA8389F.Up2Date
