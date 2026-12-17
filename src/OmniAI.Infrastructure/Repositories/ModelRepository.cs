@@ -20,6 +20,16 @@ public class ModelRepository : Repository<Model>, IModelRepository
         return await _dbSet.Where(m => m.ProviderId == providerId && m.IsEnabled).ToListAsync(cancellationToken);
     }
 
+    public async Task<IReadOnlyList<Model>> GetByProviderIdAsync(Guid providerId, CancellationToken cancellationToken = default)
+    {
+        return await _dbSet.Where(m => m.ProviderId == providerId).ToListAsync(cancellationToken);
+    }
+
+    public async Task<IReadOnlyList<Model>> GetEnabledByProviderAsync(Guid providerId, CancellationToken cancellationToken = default)
+    {
+        return await _dbSet.Where(m => m.ProviderId == providerId && m.IsEnabled).ToListAsync(cancellationToken);
+    }
+
     public async Task<IReadOnlyList<Model>> GetEnabledAsync(CancellationToken cancellationToken = default)
     {
         return await _dbSet.Where(m => m.IsEnabled).ToListAsync(cancellationToken);
@@ -33,6 +43,11 @@ public class ModelRepository : Repository<Model>, IModelRepository
     public async Task<Model?> GetByModelIdAsync(Guid providerId, string modelId, CancellationToken cancellationToken = default)
     {
         return await _dbSet.FirstOrDefaultAsync(m => m.ProviderId == providerId && m.ModelId == modelId, cancellationToken);
+    }
+
+    public async Task<Model?> GetByModelIdAsync(string modelId, CancellationToken cancellationToken = default)
+    {
+        return await _dbSet.FirstOrDefaultAsync(m => m.ModelId == modelId, cancellationToken);
     }
 
     public async Task<Model?> GetDefaultModelAsync(Guid providerId, CancellationToken cancellationToken = default)

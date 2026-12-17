@@ -1,0 +1,16 @@
+C:\Users\User\Documents\OmniAi\src\OmniAI.Providers\bin\Debug\net11.0\OmniAI.Providers.deps.json
+C:\Users\User\Documents\OmniAi\src\OmniAI.Providers\bin\Debug\net11.0\OmniAI.Providers.dll
+C:\Users\User\Documents\OmniAi\src\OmniAI.Providers\bin\Debug\net11.0\OmniAI.Providers.pdb
+C:\Users\User\Documents\OmniAi\src\OmniAI.Providers\bin\Debug\net11.0\OmniAI.Core.dll
+C:\Users\User\Documents\OmniAi\src\OmniAI.Providers\bin\Debug\net11.0\OmniAI.Core.pdb
+C:\Users\User\Documents\OmniAi\src\OmniAI.Providers\obj\Debug\net11.0\OmniAI.Providers.csproj.AssemblyReference.cache
+C:\Users\User\Documents\OmniAi\src\OmniAI.Providers\obj\Debug\net11.0\OmniAI.Providers.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\User\Documents\OmniAi\src\OmniAI.Providers\obj\Debug\net11.0\OmniAI.Providers.AssemblyInfoInputs.cache
+C:\Users\User\Documents\OmniAi\src\OmniAI.Providers\obj\Debug\net11.0\OmniAI.Providers.AssemblyInfo.cs
+C:\Users\User\Documents\OmniAi\src\OmniAI.Providers\obj\Debug\net11.0\OmniAI.Providers.csproj.CoreCompileInputs.cache
+C:\Users\User\Documents\OmniAi\src\OmniAI.Providers\obj\Debug\net11.0\OmniAI.Providers.sourcelink.json
+C:\Users\User\Documents\OmniAi\src\OmniAI.Providers\obj\Debug\net11.0\OmniAI.P.7D98FDAF.Up2Date
+C:\Users\User\Documents\OmniAi\src\OmniAI.Providers\obj\Debug\net11.0\OmniAI.Providers.dll
+C:\Users\User\Documents\OmniAi\src\OmniAI.Providers\obj\Debug\net11.0\refint\OmniAI.Providers.dll
+C:\Users\User\Documents\OmniAi\src\OmniAI.Providers\obj\Debug\net11.0\OmniAI.Providers.pdb
+C:\Users\User\Documents\OmniAi\src\OmniAI.Providers\obj\Debug\net11.0\ref\OmniAI.Providers.dll

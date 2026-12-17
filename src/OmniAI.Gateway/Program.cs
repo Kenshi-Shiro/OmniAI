@@ -1,6 +1,160 @@
+using Microsoft.AspNetCore.Builder;
+using Microsoft.Extensions.Configuration;
+using Microsoft.Extensions.DependencyInjection;
+using Microsoft.Extensions.Hosting;
+using Microsoft.Extensions.Logging;
+using Microsoft.OpenApi.Models;
+using OmniAI.Application.Services;
+using OmniAI.Core.Interfaces;
+using OmniAI.Gateway.Services;
+using OmniAI.Infrastructure.Data;
+using OmniAI.Infrastructure.Repositories;
+using OmniAI.Infrastructure.Security;
+using OmniAI.Providers.Providers;
+
 var builder = WebApplication.CreateBuilder(args);
+
+// Add configuration
+builder.Configuration.AddJsonFile("appsettings.json", optional: true, reloadOnChange: true);
+builder.Configuration.AddJsonFile($"appsettings.{builder.Environment.EnvironmentName}.json", optional: true, reloadOnChange: true);
+builder.Configuration.AddEnvironmentVariables();
+
+// Add services
+builder.Services.AddControllers()
+    .AddJsonOptions(options =>
+    {
+        options.JsonSerializerOptions.PropertyNamingPolicy = System.Text.Json.JsonNamingPolicy.CamelCase;
+        options.JsonSerializerOptions.DefaultIgnoreCondition = System.Text.Json.Serialization.JsonIgnoreCondition.WhenWritingNull;
+    });
+
+// Add HttpClient with resilience
+builder.Services.AddHttpClient("provider-default")
+    .ConfigureHttpClientDefaults(http =>
+    {
+        http.AddStandardResilienceHandler();
+    });
+
+// Add health checks
+builder.Services.AddHealthChecks();
+
+// Add Swagger
+builder.Services.AddEndpointsApiExplorer();
+builder.Services.AddSwaggerGen(c =>
+{
+    c.SwaggerDoc("v1", new OpenApiInfo
+    {
+        Title = "OmniAI Gateway API",
+        Version = "v1",
+        Description = "Unified AI Gateway - OpenAI compatible API for multiple providers"
+    });
+
+    c.AddSecurityDefinition("Bearer", new OpenApiSecurityScheme
+    {
+        Description = "API Key authentication. Example: \"Bearer omni_xxxxxxxxxxxxxxxx\"",
+        Name = "Authorization",
+        In = ParameterLocation.Header,
+        Type = SecuritySchemeType.ApiKey,
+        Scheme = "Bearer"
+    });
+
+    c.AddSecurityRequirement(new OpenApiSecurityRequirement
+    {
+        {
+            new OpenApiSecurityScheme
+            {
+                Reference = new OpenApiReference
+                {
+                    Type = ReferenceType.SecurityScheme,
+                    Id = "Bearer"
+                }
+            },
+            Array.Empty<string>()
+        }
+    });
+});
+
+// Add CORS
+builder.Services.AddCors(options =>
+{
+    options.AddPolicy("AllowAll", policy =>
+    {
+        policy.AllowAnyOrigin()
+              .AllowAnyMethod()
+              .AllowAnyHeader();
+    });
+});
+
+// Register Infrastructure services
+builder.Services.AddDbContext<OmniAIDbContext>();
+builder.Services.AddScoped<IUnitOfWork, UnitOfWork>();
+
+// Register Repositories
+builder.Services.AddScoped<IApiKeyRepository, ApiKeyRepository>();
+builder.Services.AddScoped<IProviderRepository, ProviderRepository>();
+builder.Services.AddScoped<IModelRepository, ModelRepository>();
+builder.Services.AddScoped<IRoutingRuleRepository, RoutingRuleRepository>();
+builder.Services.AddScoped<IRequestLogRepository, RequestLogRepository>();
+builder.Services.AddScoped<ISettingsRepository, SettingsRepository>();
+
+// Register Security
+builder.Services.AddSingleton<ICryptoService, CryptoService>();
+
+// Register Application Services
+builder.Services.AddScoped<IApiKeyService, ApiKeyService>();
+builder.Services.AddScoped<IProviderService, ProviderService>();
+builder.Services.AddScoped<IRoutingService, RoutingService>();
+
+// Register Provider Factory
+builder.Services.AddScoped<IProviderFactory, ProviderFactory>();
+
+// Register Gateway Service
+builder.Services.AddSingleton<GatewayService>();
+builder.Services.AddSingleton<IGatewayService>(sp => sp.GetRequiredService<GatewayService>());
+
+// Register Gateway Settings
+builder.Services.Configure<GatewaySettings>(builder.Configuration.GetSection("Gateway"));
+builder.Services.AddSingleton(sp => sp.GetRequiredService<Microsoft.Extensions.Options.IOptions<GatewaySettings>>().Value);
+
+// Build app
 var app = builder.Build();
 
-app.MapGet("/", () => "Hello World!");
+// Configure pipeline
+if (app.Environment.IsDevelopment())
+{
+    app.UseSwagger();
+    app.UseSwaggerUI(c =>
+    {
+        c.SwaggerEndpoint("/swagger/v1/swagger.json", "OmniAI Gateway API v1");
+        c.RoutePrefix = "swagger";
+    });
+}
+
+app.UseCors("AllowAll");
+app.UseHttpsRedirection();
+app.UseAuthorization();
+app.MapControllers();
+app.MapHealthChecks("/health");
+
+// Initialize database and start gateway
+using (var scope = app.Services.CreateScope())
+{
+    var dbContext = scope.ServiceProvider.GetRequiredService<OmniAIDbContext>();
+    await dbContext.Database.EnsureCreatedAsync();
+
+    var gatewayService = scope.ServiceProvider.GetRequiredService<GatewayService>();
+    await gatewayService.StartAsync();
+}
+
+// Graceful shutdown
+var lifetime = app.Services.GetRequiredService<IHostApplicationLifetime>();
+lifetime.ApplicationStopping.Register(async () =>
+{
+    using var scope = app.Services.CreateScope();
+    var gatewayService = scope.ServiceProvider.GetRequiredService<GatewayService>();
+    await gatewayService.StopAsync();
+});
 
 app.Run();
+
+// Make Program class visible for testing
+public partial class Program { }

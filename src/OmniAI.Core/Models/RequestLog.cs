@@ -21,7 +21,7 @@ public class RequestLog
     public string? ProviderName { get; set; }
 
     [MaxLength(100)]
-    public string? ModelName { get; set; }
+    public string Model { get; set; } = string.Empty;
 
     [MaxLength(50)]
     public string? Endpoint { get; set; }
@@ -31,15 +31,15 @@ public class RequestLog
 
     public int StatusCode { get; set; }
 
-    public long RequestTokens { get; set; } = 0;
+    public long PromptTokens { get; set; } = 0;
 
-    public long ResponseTokens { get; set; } = 0;
+    public long CompletionTokens { get; set; } = 0;
 
     public long TotalTokens { get; set; } = 0;
 
     public decimal? EstimatedCost { get; set; }
 
-    public double LatencyMs { get; set; } = 0;
+    public long LatencyMs { get; set; } = 0;
 
     public bool IsStreaming { get; set; } = false;
 

@@ -86,7 +86,7 @@ public class OmniAIDbContext : DbContext
             entity.HasIndex(e => e.Timestamp);
             entity.HasIndex(e => e.ApiKeyId);
             entity.HasIndex(e => e.ProviderName);
-            entity.HasIndex(e => e.ModelName);
+            entity.HasIndex(e => e.Model);
             entity.HasIndex(e => e.IsError);
             entity.HasIndex(e => new { e.Timestamp, e.ApiKeyId });
         });

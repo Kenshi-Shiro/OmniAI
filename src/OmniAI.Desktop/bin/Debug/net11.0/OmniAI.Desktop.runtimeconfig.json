@@ -1,0 +1,21 @@
+{
+  "runtimeOptions": {
+    "tfm": "net11.0",
+    "frameworks": [
+      {
+        "name": "Microsoft.NETCore.App",
+        "version": "11.0.0-rc.1.26425.128"
+      },
+      {
+        "name": "Microsoft.AspNetCore.App",
+        "version": "11.0.0-rc.1.26425.128"
+      }
+    ],
+    "configProperties": {
+      "Avalonia.Diagnostics.Diagnostic.IsEnabled": true,
+      "MVVMTOOLKIT_ENABLE_INOTIFYPROPERTYCHANGING_SUPPORT": true,
+      "System.Reflection.NullabilityInfoContext.IsSupported": true,
+      "System.Runtime.Serialization.EnableUnsafeBinaryFormatterSerialization": false
+    }
+  }
+}

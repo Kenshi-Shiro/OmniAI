@@ -29,6 +29,11 @@ public class ApiKeyRepository : Repository<ApiKey>, IApiKeyRepository
         return await _dbSet.Where(k => k.IsEnabled && (k.ExpiresAt == null || k.ExpiresAt > DateTime.UtcNow)).ToListAsync(cancellationToken);
     }
 
+    public async Task<IReadOnlyList<ApiKey>> GetActiveKeysAsync(CancellationToken cancellationToken = default)
+    {
+        return await _dbSet.Where(k => k.IsEnabled && (k.ExpiresAt == null || k.ExpiresAt > DateTime.UtcNow)).ToListAsync(cancellationToken);
+    }
+
     public async Task<IReadOnlyList<ApiKey>> GetExpiredAsync(CancellationToken cancellationToken = default)
     {
         return await _dbSet.Where(k => k.ExpiresAt != null && k.ExpiresAt <= DateTime.UtcNow).ToListAsync(cancellationToken);

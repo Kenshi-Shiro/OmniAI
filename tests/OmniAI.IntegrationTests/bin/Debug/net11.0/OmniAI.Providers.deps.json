@@ -1,0 +1,56 @@
+{
+  "runtimeTarget": {
+    "name": ".NETCoreApp,Version=v11.0",
+    "signature": ""
+  },
+  "compilationOptions": {},
+  "targets": {
+    ".NETCoreApp,Version=v11.0": {
+      "OmniAI.Providers/1.0.0": {
+        "dependencies": {
+          "OmniAI.Application": "1.0.0",
+          "OmniAI.Core": "1.0.0"
+        },
+        "runtime": {
+          "OmniAI.Providers.dll": {}
+        }
+      },
+      "OmniAI.Application/1.0.0": {
+        "dependencies": {
+          "OmniAI.Core": "1.0.0"
+        },
+        "runtime": {
+          "OmniAI.Application.dll": {
+            "assemblyVersion": "1.0.0.0",
+            "fileVersion": "1.0.0.0"
+          }
+        }
+      },
+      "OmniAI.Core/1.0.0": {
+        "runtime": {
+          "OmniAI.Core.dll": {
+            "assemblyVersion": "1.0.0.0",
+            "fileVersion": "1.0.0.0"
+          }
+        }
+      }
+    }
+  },
+  "libraries": {
+    "OmniAI.Providers/1.0.0": {
+      "type": "project",
+      "serviceable": false,
+      "sha512": ""
+    },
+    "OmniAI.Application/1.0.0": {
+      "type": "project",
+      "serviceable": false,
+      "sha512": ""
+    },
+    "OmniAI.Core/1.0.0": {
+      "type": "project",
+      "serviceable": false,
+      "sha512": ""
+    }
+  }
+}

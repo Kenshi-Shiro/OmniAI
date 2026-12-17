@@ -40,7 +40,7 @@ public class RequestLogRepository : Repository<RequestLog>, IRequestLogRepositor
 
     public async Task<IReadOnlyList<RequestLog>> GetByModelAsync(string modelName, DateTime? from = null, DateTime? to = null, CancellationToken cancellationToken = default)
     {
-        var query = _dbSet.Where(r => r.ModelName == modelName);
+        var query = _dbSet.Where(r => r.Model == modelName);
         
         if (from.HasValue)
             query = query.Where(r => r.Timestamp >= from.Value);
@@ -83,7 +83,7 @@ public class RequestLogRepository : Repository<RequestLog>, IRequestLogRepositor
         if (to.HasValue)
             query = query.Where(r => r.Timestamp <= to.Value);
 
-        return await query.SumAsync(r => r.TotalTokens, cancellationToken);
+        return await query.SumAsync(r => r.PromptTokens + r.CompletionTokens, cancellationToken);
     }
 
     public async Task<decimal> GetTotalCostAsync(DateTime? from = null, DateTime? to = null, CancellationToken cancellationToken = default)
