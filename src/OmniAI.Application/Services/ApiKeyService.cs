@@ -7,7 +7,7 @@ namespace OmniAI.Application.Services;
 /// <summary>
 /// Service for managing API keys for the gateway
 /// </summary>
-public class ApiKeyService : IApiKeyService
+public class ApiKeyService : IApiKeyService, OmniAI.Core.Interfaces.IApiKeyService
 {
     private readonly IApiKeyRepository _apiKeyRepository;
     private readonly ICryptoService _cryptoService;

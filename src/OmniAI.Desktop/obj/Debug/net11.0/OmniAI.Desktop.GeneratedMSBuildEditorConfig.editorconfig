@@ -10,7 +10,7 @@ build_property.AvaloniaPropertyGeneratorIsEnabled = true
 build_property.AvaloniaUseCompiledBindingsByDefault = true
 build_property.AvaloniaMainPackageVersion = 12.2.1
 build_property.AvaloniaPreviewerNetCoreToolPath = C:\Users\User\.nuget\packages\avalonia\12.2.1\buildTransitive\\..\tools\net8.0\designer\Avalonia.Designer.HostApp.dll
-build_property.AvaloniaResourcePaths = C:\Users\User\Documents\OmniAi\src\OmniAI.Desktop\Assets\avalonia-logo.ico,C:\Users\User\Documents\OmniAi\src\OmniAI.Desktop\App.axaml,C:\Users\User\Documents\OmniAi\src\OmniAI.Desktop\Views\MainWindow.axaml
+build_property.AvaloniaResourcePaths = C:\Users\User\Documents\OmniAi\src\OmniAI.Desktop\Assets\avalonia-logo.ico,C:\Users\User\Documents\OmniAi\src\OmniAI.Desktop\App.axaml,C:\Users\User\Documents\OmniAi\src\OmniAI.Desktop\Views\ApiKeyView.axaml,C:\Users\User\Documents\OmniAi\src\OmniAI.Desktop\Views\MainWindow.axaml,C:\Users\User\Documents\OmniAi\src\OmniAI.Desktop\Views\ProviderView.axaml
 build_property.MvvmToolkitEnableINotifyPropertyChangingSupport = true
 build_property._MvvmToolkitIsUsingWindowsRuntimePack = false
 build_property.CsWinRTComponent = 
@@ -37,5 +37,11 @@ build_property.EnableCodeStyleSeverity =
 [C:/Users/User/Documents/OmniAi/src/OmniAI.Desktop/App.axaml]
 build_metadata.AdditionalFiles.SourceItemGroup = AvaloniaXaml
 
+[C:/Users/User/Documents/OmniAi/src/OmniAI.Desktop/Views/ApiKeyView.axaml]
+build_metadata.AdditionalFiles.SourceItemGroup = AvaloniaXaml
+
 [C:/Users/User/Documents/OmniAi/src/OmniAI.Desktop/Views/MainWindow.axaml]
+build_metadata.AdditionalFiles.SourceItemGroup = AvaloniaXaml
+
+[C:/Users/User/Documents/OmniAi/src/OmniAI.Desktop/Views/ProviderView.axaml]
 build_metadata.AdditionalFiles.SourceItemGroup = AvaloniaXaml
