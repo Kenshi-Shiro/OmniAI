@@ -12,6 +12,10 @@ using OmniAI.Infrastructure.Data;
 using OmniAI.Infrastructure.Repositories;
 using OmniAI.Providers.Providers;
 
+// Use namespace aliases to resolve ambiguity
+using IRoutingService = OmniAI.Core.Interfaces.IRoutingService;
+using IProviderService = OmniAI.Core.Interfaces.IProviderService;
+
 namespace OmniAI.IntegrationTests.Routing;
 
 public class RoutingIntegrationTests : IClassFixture<RoutingTestFixture>

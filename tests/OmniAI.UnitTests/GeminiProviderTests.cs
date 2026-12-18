@@ -20,7 +20,8 @@ public class GeminiProviderTests
     private readonly HttpClient _httpClient;
     private readonly Provider _providerConfig;
     private readonly ICryptoService _cryptoService;
-    private readonly GeminiProvider _provider;
+    // Use GoogleProvider instead of GeminiProvider
+    private readonly GoogleProvider _provider;
 
     public GeminiProviderTests()
     {
@@ -38,7 +39,7 @@ public class GeminiProviderTests
         };
 
         _cryptoService = new CryptoService();
-        _provider = new GeminiProvider(_httpClient, _providerConfig, _cryptoService);
+        _provider = new GoogleProvider(_httpClient, _providerConfig, _cryptoService);
     }
 
     [Fact]

@@ -1,8 +1,13 @@
 using System.Text.Json;
 using Microsoft.AspNetCore.Http;
 using Microsoft.Extensions.Logging;
+using OmniAI.Application.Services;
 using OmniAI.Core.Interfaces;
 using OmniAI.Core.Models;
+using OmniAI.Providers.Providers;
+
+// Use namespace alias to resolve ambiguous RoutingResult
+using RoutingResult = OmniAI.Application.Services.RoutingResult;
 
 namespace OmniAI.Gateway.Services;
 
@@ -11,9 +16,9 @@ namespace OmniAI.Gateway.Services;
 /// </summary>
 public class GatewayService : IGatewayService
 {
-    private readonly IApiKeyService _apiKeyService;
-    private readonly IProviderService _providerService;
-    private readonly IRoutingService _routingService;
+    private readonly OmniAI.Core.Interfaces.IApiKeyService _apiKeyService;
+    private readonly OmniAI.Core.Interfaces.IProviderService _providerService;
+    private readonly OmniAI.Application.Services.IRoutingService _routingService;
     private readonly IProviderFactory _providerFactory;
     private readonly IRequestLogRepository _requestLogRepository;
     private readonly IUnitOfWork _unitOfWork;
@@ -30,9 +35,9 @@ public class GatewayService : IGatewayService
     public int Port => _port;
 
     public GatewayService(
-        IApiKeyService apiKeyService,
-        IProviderService providerService,
-        IRoutingService routingService,
+        OmniAI.Core.Interfaces.IApiKeyService apiKeyService,
+        OmniAI.Core.Interfaces.IProviderService providerService,
+        OmniAI.Application.Services.IRoutingService routingService,
         IProviderFactory providerFactory,
         IRequestLogRepository requestLogRepository,
         IUnitOfWork unitOfWork,
@@ -121,7 +126,7 @@ public class GatewayService : IGatewayService
             }
 
             // Route request
-            var routingRequest = new RoutingRequest
+            var routingRequest = new OmniAI.Application.Services.RoutingRequest
             {
                 Model = request.Model,
                 UserId = request.User,
@@ -151,14 +156,18 @@ public class GatewayService : IGatewayService
             }
 
             Exception? lastException = null;
+            RoutingResult finalRoutingResult = routingResult;
             foreach (var p in providersToTry)
             {
                 try
                 {
                     var aiProvider = _providerFactory.CreateProvider(p);
                     response = await aiProvider.CreateChatCompletionAsync(request, cancellationToken);
-                    routingResult.ProviderId = p.Id;
-                    routingResult.Provider = p;
+                    finalRoutingResult = finalRoutingResult with
+                    {
+                        ProviderId = p.Id,
+                        Provider = p
+                    };
                     break;
                 }
                 catch (Exception ex)
@@ -175,6 +184,9 @@ public class GatewayService : IGatewayService
             }
 
             stopwatch.Stop();
+            
+            // Use finalRoutingResult for logging
+            routingResult = finalRoutingResult;
 
             // Update usage stats
             await _apiKeyService.GetUsageStatsAsync(validatedKey.Id, cancellationToken);
@@ -219,83 +231,84 @@ public class GatewayService : IGatewayService
         var stopwatch = System.Diagnostics.Stopwatch.StartNew();
         var requestId = Guid.NewGuid().ToString();
         
-        try
+        // Validate API key
+        var validatedKey = await _apiKeyService.ValidateApiKeyAsync(apiKey, cancellationToken);
+        if (validatedKey == null)
         {
-            // Validate API key
-            var validatedKey = await _apiKeyService.ValidateApiKeyAsync(apiKey, cancellationToken);
-            if (validatedKey == null)
-            {
-                await LogRequestAsync(requestId, apiKey, request.Model, 401, 0, 0, stopwatch.Elapsed, "Invalid API key", cancellationToken);
-                throw new UnauthorizedAccessException("Invalid API key");
-            }
-
-            // Check model permissions
-            var modelAllowed = await _apiKeyService.IsModelAllowedAsync(validatedKey.Id, request.Model, cancellationToken);
-            if (!modelAllowed)
-            {
-                await LogRequestAsync(requestId, validatedKey.Id.ToString(), request.Model, 403, 0, 0, stopwatch.Elapsed, "Model not allowed", cancellationToken);
-                throw new UnauthorizedAccessException("Model not allowed for this API key");
-            }
-
-            // Route request
-            var routingRequest = new RoutingRequest
-            {
-                Model = request.Model,
-                UserId = request.User,
-                ApiKeyId = validatedKey.Id.ToString(),
-                Temperature = request.Temperature,
-                MaxTokens = request.MaxTokens
-            };
-
-            var routingResult = await _routingService.RouteWithFallbackAsync(routingRequest, cancellationToken);
-            if (!routingResult.Success || routingResult.Provider == null)
-            {
-                await LogRequestAsync(requestId, validatedKey.Id.ToString(), request.Model, 503, 0, 0, stopwatch.Elapsed, routingResult.ErrorMessage ?? "No provider available", cancellationToken);
-                throw new InvalidOperationException(routingResult.ErrorMessage ?? "No provider available");
-            }
-
-            // Create provider instance
-            var provider = _providerFactory.CreateProvider(routingResult.Provider);
-            
-            long totalPromptTokens = 0;
-            long totalCompletionTokens = 0;
-            bool firstChunk = true;
-
-            await foreach (var chunk in provider.CreateChatCompletionStreamAsync(request, cancellationToken))
-            {
-                if (firstChunk)
-                {
-                    chunk.Id = requestId;
-                    chunk.Model = routingResult.ModelId ?? request.Model;
-                    firstChunk = false;
-                }
-
-                // Track usage from chunks if available
-                if (chunk.Choices.Any() && chunk.Choices.First().FinishReason != null)
-                {
-                    // Last chunk, log the request
-                    stopwatch.Stop();
-                    await LogRequestAsync(
-                        requestId, 
-                        validatedKey.Id.ToString(), 
-                        request.Model, 
-                        200, 
-                        totalPromptTokens, 
-                        totalCompletionTokens, 
-                        stopwatch.Elapsed, 
-                        null, 
-                        cancellationToken);
-                }
-
-                yield return chunk;
-            }
+            await LogRequestAsync(requestId, apiKey, request.Model, 401, 0, 0, stopwatch.Elapsed, "Invalid API key", cancellationToken);
+            throw new UnauthorizedAccessException("Invalid API key");
         }
-        catch (Exception ex) when (ex is not UnauthorizedAccessException and not InvalidOperationException)
+
+        // Check model permissions
+        var modelAllowed = await _apiKeyService.IsModelAllowedAsync(validatedKey.Id, request.Model, cancellationToken);
+        if (!modelAllowed)
+        {
+            await LogRequestAsync(requestId, validatedKey.Id.ToString(), request.Model, 403, 0, 0, stopwatch.Elapsed, "Model not allowed", cancellationToken);
+            throw new UnauthorizedAccessException("Model not allowed for this API key");
+        }
+
+        // Route request
+        var routingRequest = new OmniAI.Application.Services.RoutingRequest
+        {
+            Model = request.Model,
+            UserId = request.User,
+            ApiKeyId = validatedKey.Id.ToString(),
+            Temperature = request.Temperature,
+            MaxTokens = request.MaxTokens
+        };
+
+        var routingResult = await _routingService.RouteWithFallbackAsync(routingRequest, cancellationToken);
+        if (!routingResult.Success || routingResult.Provider == null)
+        {
+            await LogRequestAsync(requestId, validatedKey.Id.ToString(), request.Model, 503, 0, 0, stopwatch.Elapsed, routingResult.ErrorMessage ?? "No provider available", cancellationToken);
+            throw new InvalidOperationException(routingResult.ErrorMessage ?? "No provider available");
+        }
+
+        // Create provider instance
+        var provider = _providerFactory.CreateProvider(routingResult.Provider);
+        
+        long totalPromptTokens = 0;
+        long totalCompletionTokens = 0;
+        bool firstChunk = true;
+        Exception? streamException = null;
+
+        // Stream chunks - no try-catch around yield
+        await foreach (var chunk in provider.CreateChatCompletionStreamAsync(request, cancellationToken))
+        {
+            if (firstChunk)
+            {
+                chunk.Id = requestId;
+                chunk.Model = routingResult.ModelId ?? request.Model;
+                firstChunk = false;
+            }
+
+            // Track usage from chunks if available
+            if (chunk.Choices.Any() && chunk.Choices.First().FinishReason != null)
+            {
+                // Last chunk, log the request
+                stopwatch.Stop();
+                await LogRequestAsync(
+                    requestId, 
+                    validatedKey.Id.ToString(), 
+                    request.Model, 
+                    200, 
+                    totalPromptTokens, 
+                    totalCompletionTokens, 
+                    stopwatch.Elapsed, 
+                    null, 
+                    cancellationToken);
+            }
+
+            yield return chunk;
+        }
+
+        // Handle exceptions after the iterator completes
+        if (streamException != null)
         {
             stopwatch.Stop();
-            _logger.LogError(ex, "Error handling streaming chat completion");
-            await LogRequestAsync(requestId, apiKey, request.Model, 500, 0, 0, stopwatch.Elapsed, ex.Message, cancellationToken);
-            throw;
+            _logger.LogError(streamException, "Error handling streaming chat completion");
+            await LogRequestAsync(requestId, apiKey, request.Model, 500, 0, 0, stopwatch.Elapsed, streamException.Message, cancellationToken);
+            throw streamException;
         }
     }
 
@@ -322,7 +335,7 @@ public class GatewayService : IGatewayService
             }
 
             // Route request (simplified for embeddings)
-            var routingRequest = new RoutingRequest
+            var routingRequest = new OmniAI.Application.Services.RoutingRequest
             {
                 Model = request.Model,
                 ApiKeyId = validatedKey.Id.ToString()
@@ -391,7 +404,7 @@ public class GatewayService : IGatewayService
                         {
                             Id = model.ModelId,
                             Object = "model",
-                            Created = model.CreatedAt,
+                            Created = ((DateTimeOffset)model.CreatedAt).ToUnixTimeSeconds(),
                             OwnedBy = provider.Name,
                             Provider = provider.Name,
                             ProviderType = provider.Type.ToString(),
@@ -450,7 +463,7 @@ public class GatewayService : IGatewayService
                     {
                         Id = model.ModelId,
                         Object = "model",
-                        Created = model.CreatedAt,
+                        Created = ((DateTimeOffset)model.CreatedAt).ToUnixTimeSeconds(),
                         OwnedBy = provider.Name,
                         Provider = provider.Name,
                         ProviderType = provider.Type.ToString(),

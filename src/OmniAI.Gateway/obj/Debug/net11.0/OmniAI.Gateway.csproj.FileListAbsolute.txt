@@ -143,3 +143,17 @@ C:\Users\User\Documents\OmniAi\src\OmniAI.Gateway\obj\Debug\net11.0\refint\OmniA
 C:\Users\User\Documents\OmniAi\src\OmniAI.Gateway\obj\Debug\net11.0\OmniAI.Gateway.pdb
 C:\Users\User\Documents\OmniAi\src\OmniAI.Gateway\obj\Debug\net11.0\OmniAI.Gateway.genruntimeconfig.cache
 C:\Users\User\Documents\OmniAi\src\OmniAI.Gateway\obj\Debug\net11.0\ref\OmniAI.Gateway.dll
+C:\Users\User\Documents\OmniAi\src\OmniAI.Gateway\bin\Debug\net11.0\Microsoft.Extensions.AmbientMetadata.Application.dll
+C:\Users\User\Documents\OmniAi\src\OmniAI.Gateway\bin\Debug\net11.0\Microsoft.Extensions.Compliance.Abstractions.dll
+C:\Users\User\Documents\OmniAi\src\OmniAI.Gateway\bin\Debug\net11.0\Microsoft.Extensions.DependencyInjection.AutoActivation.dll
+C:\Users\User\Documents\OmniAi\src\OmniAI.Gateway\bin\Debug\net11.0\Microsoft.Extensions.Diagnostics.ExceptionSummarization.dll
+C:\Users\User\Documents\OmniAi\src\OmniAI.Gateway\bin\Debug\net11.0\Microsoft.Extensions.Http.Diagnostics.dll
+C:\Users\User\Documents\OmniAi\src\OmniAI.Gateway\bin\Debug\net11.0\Microsoft.Extensions.Http.Resilience.dll
+C:\Users\User\Documents\OmniAi\src\OmniAI.Gateway\bin\Debug\net11.0\Microsoft.Extensions.Resilience.dll
+C:\Users\User\Documents\OmniAi\src\OmniAI.Gateway\bin\Debug\net11.0\Microsoft.Extensions.Telemetry.dll
+C:\Users\User\Documents\OmniAi\src\OmniAI.Gateway\bin\Debug\net11.0\Microsoft.Extensions.Telemetry.Abstractions.dll
+C:\Users\User\Documents\OmniAi\src\OmniAI.Gateway\bin\Debug\net11.0\Microsoft.IO.RecyclableMemoryStream.dll
+C:\Users\User\Documents\OmniAi\src\OmniAI.Gateway\bin\Debug\net11.0\Polly.Core.dll
+C:\Users\User\Documents\OmniAi\src\OmniAI.Gateway\bin\Debug\net11.0\Polly.Extensions.dll
+C:\Users\User\Documents\OmniAi\src\OmniAI.Gateway\bin\Debug\net11.0\Polly.RateLimiting.dll
+C:\Users\User\Documents\OmniAi\src\OmniAI.Gateway\bin\Debug\net11.0\System.Security.Cryptography.ProtectedData.dll

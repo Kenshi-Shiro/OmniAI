@@ -12,6 +12,11 @@ using OmniAI.Infrastructure.Repositories;
 using OmniAI.Infrastructure.Security;
 using OmniAI.Providers.Providers;
 
+// Use namespace aliases to resolve ambiguous interface references
+using AppIApiKeyService = OmniAI.Application.Services.IApiKeyService;
+using AppIProviderService = OmniAI.Application.Services.IProviderService;
+using AppIRoutingService = OmniAI.Application.Services.IRoutingService;
+
 var builder = WebApplication.CreateBuilder(args);
 
 // Add configuration
@@ -28,11 +33,11 @@ builder.Services.AddControllers()
     });
 
 // Add HttpClient with resilience
-builder.Services.AddHttpClient("provider-default")
-    .ConfigureHttpClientDefaults(http =>
-    {
-        http.AddStandardResilienceHandler();
-    });
+builder.Services.AddHttpClient("provider-default");
+builder.Services.ConfigureHttpClientDefaults(http =>
+{
+    http.AddStandardResilienceHandler();
+});
 
 // Add health checks
 builder.Services.AddHealthChecks();
@@ -100,9 +105,9 @@ builder.Services.AddScoped<ISettingsRepository, SettingsRepository>();
 builder.Services.AddSingleton<ICryptoService, CryptoService>();
 
 // Register Application Services
-builder.Services.AddScoped<IApiKeyService, ApiKeyService>();
-builder.Services.AddScoped<IProviderService, ProviderService>();
-builder.Services.AddScoped<IRoutingService, RoutingService>();
+builder.Services.AddScoped<AppIApiKeyService, ApiKeyService>();
+builder.Services.AddScoped<AppIProviderService, ProviderService>();
+builder.Services.AddScoped<AppIRoutingService, RoutingService>();
 
 // Register Provider Factory
 builder.Services.AddScoped<IProviderFactory, ProviderFactory>();

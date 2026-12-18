@@ -6,6 +6,13 @@ using OmniAI.Core.Enums;
 using IApiKeyService = OmniAI.Core.Interfaces.IApiKeyService;
 using IProviderService = OmniAI.Core.Interfaces.IProviderService;
 using ProviderType = OmniAI.Core.Enums.ProviderType;
+// Aliases to resolve ambiguous references between Core.Interfaces and Application.Services
+using CoreCreateProviderRequest = OmniAI.Core.Interfaces.CreateProviderRequest;
+using CoreUpdateProviderRequest = OmniAI.Core.Interfaces.UpdateProviderRequest;
+using CoreProviderHealthStatus = OmniAI.Core.Interfaces.ProviderHealthStatus;
+using CoreApiKeyUsageStats = OmniAI.Core.Interfaces.ApiKeyUsageStats;
+using CreateApiKeyRequest = OmniAI.Core.Interfaces.CreateApiKeyRequest;
+using UpdateApiKeyRequest = OmniAI.Core.Interfaces.UpdateApiKeyRequest;
 
 namespace OmniAI.Gateway.Controllers;
 
@@ -31,8 +38,8 @@ public class AdminController : ControllerBase
     /// Create a new API key
     /// </summary>
     [HttpPost("api-keys")]
-    public async Task<ActionResult<OmniAI.Application.Services.ApiKeyResponse>> CreateApiKey(
-        [FromBody] OmniAI.Application.Services.CreateApiKeyRequest request,
+    public async Task<ActionResult<ApiKeyResponse>> CreateApiKey(
+        [FromBody] CreateApiKeyRequest request,
         CancellationToken cancellationToken = default)
     {
         try
@@ -131,9 +138,9 @@ public class AdminController : ControllerBase
     /// Update an API key
     /// </summary>
     [HttpPatch("api-keys/{id}")]
-    public async Task<ActionResult<OmniAI.Application.Services.ApiKeyListResponse>> UpdateApiKey(
+    public async Task<ActionResult<ApiKeyListResponse>> UpdateApiKey(
         Guid id,
-        [FromBody] OmniAI.Application.Services.UpdateApiKeyRequest request,
+        [FromBody] UpdateApiKeyRequest request,
         CancellationToken cancellationToken = default)
     {
         try
@@ -212,7 +219,7 @@ public class AdminController : ControllerBase
     /// Get API key usage statistics
     /// </summary>
     [HttpGet("api-keys/{id}/usage")]
-    public async Task<ActionResult<ApiKeyUsageStats>> GetApiKeyUsage(
+    public async Task<ActionResult<CoreApiKeyUsageStats>> GetApiKeyUsage(
         Guid id,
         CancellationToken cancellationToken = default)
     {
@@ -256,7 +263,7 @@ public class AdminController : ControllerBase
     /// </summary>
     [HttpPost("providers")]
     public async Task<ActionResult<ProviderResponse>> CreateProvider(
-        [FromBody] CreateProviderRequest request,
+        [FromBody] CoreCreateProviderRequest request,
         CancellationToken cancellationToken = default)
     {
         try
@@ -358,7 +365,7 @@ public class AdminController : ControllerBase
     [HttpPatch("providers/{id}")]
     public async Task<ActionResult<ProviderResponse>> UpdateProvider(
         Guid id,
-        [FromBody] UpdateProviderRequest request,
+        [FromBody] CoreUpdateProviderRequest request,
         CancellationToken cancellationToken = default)
     {
         try
@@ -508,7 +515,7 @@ public class AdminController : ControllerBase
     /// Get provider health status
     /// </summary>
     [HttpGet("providers/{id}/health")]
-    public async Task<ActionResult<ProviderHealthStatus>> GetProviderHealth(
+    public async Task<ActionResult<CoreProviderHealthStatus>> GetProviderHealth(
         Guid id,
         CancellationToken cancellationToken = default)
     {
@@ -560,7 +567,7 @@ public record ProviderResponse
 {
     public Guid Id { get; init; }
     public string Name { get; init; } = string.Empty;
-    public Enums.ProviderType Type { get; init; }
+    public ProviderType Type { get; init; }
     public string BaseUrl { get; init; } = string.Empty;
     public string? ApiVersion { get; init; }
     public bool IsEnabled { get; init; }

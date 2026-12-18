@@ -7,8 +7,9 @@ using Xunit;
 using FluentAssertions;
 using OmniAI.Core.Interfaces;
 using OmniAI.Core.Models;
-using OmniAI.Gateway.Services;
 using OmniAI.Core.Enums;
+using OmniAI.Gateway.Services;
+using OmniAI.Providers.Providers;
 
 namespace OmniAI.UnitTests;
 
@@ -17,7 +18,7 @@ public class GatewayServiceTests
     private readonly Mock<IApiKeyService> _apiKeyServiceMock;
     private readonly Mock<IProviderService> _providerServiceMock;
     private readonly Mock<IRoutingService> _routingServiceMock;
-    private readonly Mock<ProviderFactory> _providerFactoryMock;
+    private readonly Mock<IProviderFactory> _providerFactoryMock;
     private readonly Mock<IRequestLogRepository> _requestLogRepositoryMock;
     private readonly Mock<IUnitOfWork> _unitOfWorkMock;
     private readonly Mock<Microsoft.Extensions.Logging.ILogger<GatewayService>> _loggerMock;
@@ -30,13 +31,7 @@ public class GatewayServiceTests
         _providerServiceMock = new Mock<IProviderService>();
         _routingServiceMock = new Mock<IRoutingService>();
         
-        // ProviderFactory needs special setup
-        var httpClientFactoryMock = new Mock<IHttpClientFactory>();
-        var cryptoServiceMock = new Mock<ICryptoService>();
-        var services = new Microsoft.Extensions.DependencyInjection.ServiceCollection();
-        services.AddSingleton(httpClientFactoryMock.Object);
-        services.AddSingleton(cryptoServiceMock.Object);
-        _providerFactoryMock = new Mock<ProviderFactory>(services.BuildServiceProvider()) { CallBase = true };
+        _providerFactoryMock = new Mock<IProviderFactory>();
 
         _requestLogRepositoryMock = new Mock<IRequestLogRepository>();
         _unitOfWorkMock = new Mock<IUnitOfWork>();

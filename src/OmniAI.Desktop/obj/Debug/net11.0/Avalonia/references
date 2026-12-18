@@ -126,8 +126,10 @@ C:\Users\User\.nuget\packages\microsoft.entityframeworkcore.design\8.0.0\lib\net
 C:\Users\User\.nuget\packages\microsoft.entityframeworkcore\8.0.0\lib\net8.0\Microsoft.EntityFrameworkCore.dll
 C:\Users\User\.nuget\packages\microsoft.entityframeworkcore.relational\8.0.0\lib\net8.0\Microsoft.EntityFrameworkCore.Relational.dll
 C:\Users\User\.nuget\packages\microsoft.entityframeworkcore.sqlite.core\8.0.0\lib\net8.0\Microsoft.EntityFrameworkCore.Sqlite.dll
+C:\Users\User\.nuget\packages\microsoft.extensions.ambientmetadata.application\9.0.0\lib\net9.0\Microsoft.Extensions.AmbientMetadata.Application.dll
 C:\Program Files\dotnet\packs\Microsoft.NETCore.App.Ref\11.0.0-rc.1.26425.128\ref\net11.0\Microsoft.Extensions.Caching.Abstractions.dll
 C:\Program Files\dotnet\packs\Microsoft.AspNetCore.App.Ref\11.0.0-rc.1.26425.128\ref\net11.0\Microsoft.Extensions.Caching.Memory.dll
+C:\Users\User\.nuget\packages\microsoft.extensions.compliance.abstractions\9.0.0\lib\net9.0\Microsoft.Extensions.Compliance.Abstractions.dll
 C:\Program Files\dotnet\packs\Microsoft.NETCore.App.Ref\11.0.0-rc.1.26425.128\ref\net11.0\Microsoft.Extensions.Configuration.Abstractions.dll
 C:\Program Files\dotnet\packs\Microsoft.AspNetCore.App.Ref\11.0.0-rc.1.26425.128\ref\net11.0\Microsoft.Extensions.Configuration.Binder.dll
 C:\Program Files\dotnet\packs\Microsoft.AspNetCore.App.Ref\11.0.0-rc.1.26425.128\ref\net11.0\Microsoft.Extensions.Configuration.CommandLine.dll
@@ -140,10 +142,12 @@ C:\Program Files\dotnet\packs\Microsoft.AspNetCore.App.Ref\11.0.0-rc.1.26425.128
 C:\Program Files\dotnet\packs\Microsoft.AspNetCore.App.Ref\11.0.0-rc.1.26425.128\ref\net11.0\Microsoft.Extensions.Configuration.UserSecrets.dll
 C:\Program Files\dotnet\packs\Microsoft.AspNetCore.App.Ref\11.0.0-rc.1.26425.128\ref\net11.0\Microsoft.Extensions.Configuration.Xml.dll
 C:\Program Files\dotnet\packs\Microsoft.NETCore.App.Ref\11.0.0-rc.1.26425.128\ref\net11.0\Microsoft.Extensions.DependencyInjection.Abstractions.dll
+C:\Users\User\.nuget\packages\microsoft.extensions.dependencyinjection.autoactivation\9.0.0\lib\net9.0\Microsoft.Extensions.DependencyInjection.AutoActivation.dll
 C:\Program Files\dotnet\packs\Microsoft.AspNetCore.App.Ref\11.0.0-rc.1.26425.128\ref\net11.0\Microsoft.Extensions.DependencyInjection.dll
 C:\Users\User\.nuget\packages\microsoft.extensions.dependencymodel\8.0.0\lib\net8.0\Microsoft.Extensions.DependencyModel.dll
 C:\Program Files\dotnet\packs\Microsoft.NETCore.App.Ref\11.0.0-rc.1.26425.128\ref\net11.0\Microsoft.Extensions.Diagnostics.Abstractions.dll
 C:\Program Files\dotnet\packs\Microsoft.AspNetCore.App.Ref\11.0.0-rc.1.26425.128\ref\net11.0\Microsoft.Extensions.Diagnostics.dll
+C:\Users\User\.nuget\packages\microsoft.extensions.diagnostics.exceptionsummarization\9.0.0\lib\net9.0\Microsoft.Extensions.Diagnostics.ExceptionSummarization.dll
 C:\Program Files\dotnet\packs\Microsoft.AspNetCore.App.Ref\11.0.0-rc.1.26425.128\ref\net11.0\Microsoft.Extensions.Diagnostics.HealthChecks.Abstractions.dll
 C:\Program Files\dotnet\packs\Microsoft.AspNetCore.App.Ref\11.0.0-rc.1.26425.128\ref\net11.0\Microsoft.Extensions.Diagnostics.HealthChecks.dll
 C:\Program Files\dotnet\packs\Microsoft.AspNetCore.App.Ref\11.0.0-rc.1.26425.128\ref\net11.0\Microsoft.Extensions.Features.dll
@@ -154,7 +158,9 @@ C:\Program Files\dotnet\packs\Microsoft.AspNetCore.App.Ref\11.0.0-rc.1.26425.128
 C:\Program Files\dotnet\packs\Microsoft.AspNetCore.App.Ref\11.0.0-rc.1.26425.128\ref\net11.0\Microsoft.Extensions.FileSystemGlobbing.dll
 C:\Program Files\dotnet\packs\Microsoft.NETCore.App.Ref\11.0.0-rc.1.26425.128\ref\net11.0\Microsoft.Extensions.Hosting.Abstractions.dll
 C:\Program Files\dotnet\packs\Microsoft.AspNetCore.App.Ref\11.0.0-rc.1.26425.128\ref\net11.0\Microsoft.Extensions.Hosting.dll
+C:\Users\User\.nuget\packages\microsoft.extensions.http.diagnostics\9.0.0\lib\net9.0\Microsoft.Extensions.Http.Diagnostics.dll
 C:\Program Files\dotnet\packs\Microsoft.AspNetCore.App.Ref\11.0.0-rc.1.26425.128\ref\net11.0\Microsoft.Extensions.Http.dll
+C:\Users\User\.nuget\packages\microsoft.extensions.http.resilience\9.0.0\lib\net9.0\Microsoft.Extensions.Http.Resilience.dll
 C:\Program Files\dotnet\packs\Microsoft.AspNetCore.App.Ref\11.0.0-rc.1.26425.128\ref\net11.0\Microsoft.Extensions.Identity.Core.dll
 C:\Program Files\dotnet\packs\Microsoft.AspNetCore.App.Ref\11.0.0-rc.1.26425.128\ref\net11.0\Microsoft.Extensions.Identity.Stores.dll
 C:\Program Files\dotnet\packs\Microsoft.AspNetCore.App.Ref\11.0.0-rc.1.26425.128\ref\net11.0\Microsoft.Extensions.Localization.Abstractions.dll
@@ -172,6 +178,9 @@ C:\Program Files\dotnet\packs\Microsoft.AspNetCore.App.Ref\11.0.0-rc.1.26425.128
 C:\Program Files\dotnet\packs\Microsoft.AspNetCore.App.Ref\11.0.0-rc.1.26425.128\ref\net11.0\Microsoft.Extensions.Options.DataAnnotations.dll
 C:\Program Files\dotnet\packs\Microsoft.NETCore.App.Ref\11.0.0-rc.1.26425.128\ref\net11.0\Microsoft.Extensions.Options.dll
 C:\Program Files\dotnet\packs\Microsoft.NETCore.App.Ref\11.0.0-rc.1.26425.128\ref\net11.0\Microsoft.Extensions.Primitives.dll
+C:\Users\User\.nuget\packages\microsoft.extensions.resilience\9.0.0\lib\net9.0\Microsoft.Extensions.Resilience.dll
+C:\Users\User\.nuget\packages\microsoft.extensions.telemetry.abstractions\9.0.0\lib\net9.0\Microsoft.Extensions.Telemetry.Abstractions.dll
+C:\Users\User\.nuget\packages\microsoft.extensions.telemetry\9.0.0\lib\net9.0\Microsoft.Extensions.Telemetry.dll
 C:\Program Files\dotnet\packs\Microsoft.AspNetCore.App.Ref\11.0.0-rc.1.26425.128\ref\net11.0\Microsoft.Extensions.Validation.dll
 C:\Program Files\dotnet\packs\Microsoft.AspNetCore.App.Ref\11.0.0-rc.1.26425.128\ref\net11.0\Microsoft.Extensions.WebEncoders.dll
 C:\Users\User\.nuget\packages\microsoft.io.recyclablememorystream\3.0.1\lib\net6.0\Microsoft.IO.RecyclableMemoryStream.dll
@@ -190,6 +199,9 @@ C:\Users\User\Documents\OmniAi\src\OmniAI.Core\obj\Debug\net11.0\ref\OmniAI.Core
 C:\Users\User\Documents\OmniAi\src\OmniAI.Gateway\obj\Debug\net11.0\ref\OmniAI.Gateway.dll
 C:\Users\User\Documents\OmniAi\src\OmniAI.Infrastructure\obj\Debug\net11.0\ref\OmniAI.Infrastructure.dll
 C:\Users\User\Documents\OmniAi\src\OmniAI.Providers\obj\Debug\net11.0\ref\OmniAI.Providers.dll
+C:\Users\User\.nuget\packages\polly.core\8.4.2\lib\net8.0\Polly.Core.dll
+C:\Users\User\.nuget\packages\polly.extensions\8.4.2\lib\net8.0\Polly.Extensions.dll
+C:\Users\User\.nuget\packages\polly.ratelimiting\8.4.2\lib\net8.0\Polly.RateLimiting.dll
 C:\Users\User\.nuget\packages\serilog\3.1.1\lib\net7.0\Serilog.dll
 C:\Users\User\.nuget\packages\serilog.sinks.console\5.0.0\lib\net7.0\Serilog.Sinks.Console.dll
 C:\Users\User\.nuget\packages\serilog.sinks.file\5.0.0\lib\net5.0\Serilog.Sinks.File.dll
@@ -329,6 +341,7 @@ C:\Program Files\dotnet\packs\Microsoft.NETCore.App.Ref\11.0.0-rc.1.26425.128\re
 C:\Program Files\dotnet\packs\Microsoft.NETCore.App.Ref\11.0.0-rc.1.26425.128\ref\net11.0\System.Security.Cryptography.OpenSsl.dll
 C:\Program Files\dotnet\packs\Microsoft.AspNetCore.App.Ref\11.0.0-rc.1.26425.128\ref\net11.0\System.Security.Cryptography.Pkcs.dll
 C:\Program Files\dotnet\packs\Microsoft.NETCore.App.Ref\11.0.0-rc.1.26425.128\ref\net11.0\System.Security.Cryptography.Primitives.dll
+C:\Users\User\.nuget\packages\system.security.cryptography.protecteddata\8.0.0\lib\net8.0\System.Security.Cryptography.ProtectedData.dll
 C:\Program Files\dotnet\packs\Microsoft.NETCore.App.Ref\11.0.0-rc.1.26425.128\ref\net11.0\System.Security.Cryptography.X509Certificates.dll
 C:\Program Files\dotnet\packs\Microsoft.AspNetCore.App.Ref\11.0.0-rc.1.26425.128\ref\net11.0\System.Security.Cryptography.Xml.dll
 C:\Program Files\dotnet\packs\Microsoft.NETCore.App.Ref\11.0.0-rc.1.26425.128\ref\net11.0\System.Security.dll

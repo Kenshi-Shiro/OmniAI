@@ -371,10 +371,10 @@ public class EmbeddingsControllerTests : IClassFixture<WebApplicationFactory<Pro
 public class ModelsListResponse
 {
     public string Object { get; set; } = "list";
-    public List<ModelResponse> Data { get; set; } = new();
+    public List<IntegrationModelResponse> Data { get; set; } = new();
 }
 
-public class ModelResponse
+public class IntegrationModelResponse
 {
     public string Id { get; set; } = "";
     public string Object { get; set; } = "model";

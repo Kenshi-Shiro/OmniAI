@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("OmniAI.Application")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+aa5d52ffbc9df7cd32294f53ea4d1328a561298b")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+ca40d38df771fe9613c72ebe674b2d15ef15687d")]
 [assembly: System.Reflection.AssemblyProductAttribute("OmniAI.Application")]
 [assembly: System.Reflection.AssemblyTitleAttribute("OmniAI.Application")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
