@@ -1,22 +1,52 @@
 <Window xmlns="https://github.com/avaloniaui"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:vm="using:OmniAI.Desktop.ViewModels"
+        xmlns:v="using:OmniAI.Desktop.Views"
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-        mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
+        mc:Ignorable="d" d:DesignWidth="1000" d:DesignHeight="600"
         x:Class="OmniAI.Desktop.Views.MainWindow"
         x:DataType="vm:MainViewModel"
         Icon="/Assets/avalonia-logo.ico"
-        Title="OmniAI.Desktop">
+        Title="OmniAI Desktop">
 
     <Design.DataContext>
-        <!-- This only sets the DataContext for the previewer in an IDE,
-             to set the actual DataContext for runtime, set the DataContext property in code (look at App.axaml.cs) -->
         <vm:MainViewModel />
     </Design.DataContext>
 
-    <TextBox Text="{Binding Greeting}"
-             HorizontalAlignment="Center"
-             VerticalAlignment="Center" />
+    <DockPanel>
+        <!-- Tab Bar -->
+        <Border DockPanel.Dock="Top" Background="#2D2D30" Height="40">
+            <StackPanel Orientation="Horizontal" Spacing="0">
+                <Button Content="🔧 Providers"
+                        Command="{Binding ShowProvidersCommand}"
+                        Classes="TabButton"
+                        IsEnabled="{Binding CurrentView, Converter={x:Static v:NotEqualConverter.Instance}, ConverterParameter={x:Static vm:ProviderViewModel}}"/>
+                <Button Content="🔑 API Keys"
+                        Command="{Binding ShowApiKeysCommand}"
+                        Classes="TabButton"
+                        IsEnabled="{Binding CurrentView, Converter={x:Static v:NotEqualConverter.Instance}, ConverterParameter={x:Static vm:ApiKeyViewModel}}"/>
+            </StackPanel>
+        </Border>
 
+        <!-- Content Area -->
+        <ContentControl Content="{Binding CurrentView}">
+            <ContentControl.DataTemplates>
+                <DataTemplate DataType="{x:Type vm:ProviderViewModel}">
+                    <v:ProviderView />
+                </DataTemplate>
+                <DataTemplate DataType="{x:Type vm:ApiKeyViewModel}">
+                    <v:ApiKeyView />
+                </DataTemplate>
+            </ContentControl.DataTemplates>
+        </ContentControl>
+
+        <!-- Status Bar -->
+        <Border DockPanel.Dock="Bottom" Background="#1E1E1E" Height="30" Padding="10,0">
+            <TextBlock Text="{Binding CurrentView.StatusMessage}"
+                       VerticalAlignment="Center"
+                       Foreground="#CCCCCC"
+                       FontSize="12"/>
+        </Border>
+    </DockPanel>
 </Window>

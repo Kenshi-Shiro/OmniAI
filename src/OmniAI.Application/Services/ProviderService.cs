@@ -7,7 +7,7 @@ namespace OmniAI.Application.Services;
 /// <summary>
 /// Service for managing AI providers
 /// </summary>
-public class ProviderService : IProviderService
+public class ProviderService : IProviderService, OmniAI.Core.Interfaces.IProviderService
 {
     private readonly IProviderRepository _providerRepository;
     private readonly IModelRepository _modelRepository;

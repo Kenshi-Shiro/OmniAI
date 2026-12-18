@@ -2206,6 +2206,7 @@
         "framework": ".NETCoreApp,Version=v11.0",
         "dependencies": {
           "Microsoft.AspNetCore.OpenApi": "8.0.0",
+          "Microsoft.EntityFrameworkCore.Sqlite": "8.0.0",
           "OmniAI.Application": "1.0.0",
           "OmniAI.Core": "1.0.0",
           "OmniAI.Infrastructure": "1.0.0",
